@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İletişim — NEST Office &amp; Retail Center</title>
+<link rel="icon" href="assets/img/nest-logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="inner">
+<main>
+  <section class="page-hero" style="background-image:url('assets/img/cadde.jpg')">
+    <div class="container">
+      <span class="eyebrow">İletişim</span>
+      <h1>İLETİŞİM</h1>
+      <p>NEST hakkında bilgi almak ve ofisleri yerinde görmek için bize ulaşın.</p>
+      <div class="crumbs"><a href="index.html">Anasayfa</a> / İletişim</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Satış Ofisi</span>
+        <h2 class="title">Bize ulaşın</h2>
+        <div class="cinfo" style="margin-top:28px">
+          <div class="item"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>
+            <div><b>Adres</b><span>Mustafa Kemal Mah. (Tapu: Lodumu), 2081. Cadde<br>Çankaya / Ankara</span></div></div>
+          <div class="item"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i>
+            <div><b>Telefon</b><span>+90 (312) 000 00 00</span></div></div>
+          <div class="item"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i>
+            <div><b>E-posta</b><span>info@nestofis.com</span></div></div>
+          <div class="item"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>
+            <div><b>Ziyaret Saatleri</b><span>Hafta içi 09:00 – 18:00 · Cumartesi 10:00 – 16:00</span></div></div>
+          <div class="item"><i><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V8l6-4 6 4v12M10 20v-5h4v5"/></svg></i>
+            <div><b>Tapu Bilgisi</b><span>Ada 28293 · Parsel 1 · 24.889 m²</span></div></div>
+        </div>
+      </div>
+      <div class="plan-box reveal" style="padding:30px">
+        <h3 style="font-size:20px;margin-bottom:6px">Bilgi talep formu</h3>
+        <p class="note" style="margin-bottom:20px">Formu doldurun, satış ekibimiz sizinle iletişime geçsin.</p>
+        <form class="form" id="cform">
+          <div class="two"><input required placeholder="Ad Soyad"><input placeholder="Firma"></div>
+          <div class="two"><input type="email" required placeholder="E-posta"><input type="tel" placeholder="Telefon"></div>
+          <select><option>İlgilendiğim alan: Ofis</option><option>İlgilendiğim alan: Teraslı ofis</option><option>İlgilendiğim alan: Mağaza</option><option>İlgilendiğim alan: Kafe / Restoran</option></select>
+          <textarea placeholder="Mesajınız"></textarea>
+          <button class="btn btn-dark" type="submit">Gönder →</button>
+          <div class="form-ok" id="fok">Teşekkürler! Talebiniz alındı, en kısa sürede dönüş yapacağız.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="konum">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Konum</span>
+        <h2 class="title">Nasıl ulaşılır?</h2>
+        <p class="lead">Eskişehir Yolu ile Sakıp Sabancı Bulvarı arasında, Bilkent metro istasyonuna yürüme mesafesinde.</p>
+      </div>
+      <div class="reveal">
+        <div class="map-embed wide">
+          <div class="offline">Harita için internet bağlantısı gerekir.<br>39.9118° K, 32.7558° D</div>
+          <iframe id="gmap" title="NEST konum haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+          <p style="margin:0"><b>Adres:</b> Mustafa Kemal Mah. (Tapu: Lodumu), 2081. Cadde, Çankaya / Ankara · Ada 28293, Parsel 1</p>
+          <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=39.9118,32.7558" target="_blank" rel="noopener">Yol tarifi al →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/common.js"></script>
+<script>
+  // Harita yalnızca çevrimiçiyken yüklenir; çevrimdışıyken arka plandaki not görünür
+  if (navigator.onLine) document.getElementById('gmap').src = 'https://www.google.com/maps?q=39.9118,32.7558&z=16&output=embed';
+  else document.getElementById('gmap').style.display = 'none';
+  document.getElementById('cform').onsubmit = e => { e.preventDefault(); document.getElementById('fok').style.display = 'block'; e.target.reset(); };
+</script>
+</body>
+</html>

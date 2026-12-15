@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proje Planları — NEST Office &amp; Retail Center</title>
+<link rel="icon" href="assets/img/nest-logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="inner">
+<main>
+  <section class="page-hero" style="background-image:url('assets/img/teras.jpg')">
+    <div class="container">
+      <span class="eyebrow">Proje Planları</span>
+      <h1>PLANLAR</h1>
+      <p>Ofisinizi ihtiyacınıza göre şekillendirin: 3D model, vaziyet planı, kat planları ve örnek ofis yerleşimleri.</p>
+      <div class="crumbs"><a href="index.html">Anasayfa</a> / Proje Planları</div>
+    </div>
+  </section>
+
+  <div class="subnav">
+    <div class="container">
+      <a href="#model">3D Model</a><a href="#vaziyet">Vaziyet Planı</a><a href="#katplanlari">Kat Planları</a><a href="#ofisler">Örnek Ofis Planları</a><a href="#kesit">Kesit</a>
+    </div>
+  </div>
+
+  <!-- 3D MODEL -->
+  <section class="sec" id="model">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">İnteraktif Model</span>
+        <h2 class="title">Projeyi 3D olarak inceleyin</h2>
+        <p class="lead">Modeli fareyle döndürün, yakınlaştırın. Bir bloğa tıklayarak bilgilerini görün ve kat planlarına geçin.</p>
+      </div>
+      <div class="viewer reveal">
+        <canvas id="v3d"></canvas>
+        <div id="labels"></div>
+        <div class="hint">Sürükle: döndür · Tekerlek: yakınlaş · Sağ tık: kaydır · Bloğa tıkla: bilgi</div>
+        <div class="block-info" id="binfo"></div>
+        <div class="vbar" id="vbar">
+          <span class="sp"></span>
+          <button id="bNight">🌙 Gece</button>
+          <button id="bRot">⟳ Tur</button>
+          <button id="bShot">⬇ Görsel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VAZİYET PLANI -->
+  <section class="sec alt" id="vaziyet">
+    <div class="container">
+      <div class="split" style="grid-template-columns:1.3fr 1fr;align-items:start">
+        <div class="map-card reveal">
+          <svg viewBox="0 0 640 500" font-family="Manrope, Arial">
+            <rect width="640" height="500" fill="#eef1ec"/>
+            <line x1="151.4" y1="406.4" x2="470" y2="484" stroke="#5a5f66" stroke-width="24"/>
+            <line x1="468.1" y1="8" x2="431.7" y2="494" stroke="#5a5f66" stroke-width="18"/>
+            <line x1="199.5" y1="3" x2="181.5" y2="420" stroke="#7b8088" stroke-width="11"/>
+            <g font-size="10" fill="#fff" font-weight="700" letter-spacing="2" font-family="Montserrat">
+              <text transform="translate(330,449) rotate(13.7)" text-anchor="middle">2082. CADDE</text>
+              <text transform="translate(452,250) rotate(-85.7)" text-anchor="middle">2081. CADDE</text>
+            </g>
+            <text transform="translate(174,230) rotate(-87.5)" text-anchor="middle" font-size="9.5" fill="#4b5058" letter-spacing="1.5">PARK İÇİ YOL</text>
+            <polygon points="209.8,43.1 451.1,46.9 420.7,453.5 194.6,398.4" fill="#f7f5ef" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+            <!-- kuzey parkı -->
+            <polygon points="215.5,52.6 445.4,54.5 441.6,136.2 211.7,136.2" fill="#b9d8a2"/>
+            <ellipse cx="327.6" cy="94.4" rx="75" ry="18" fill="none" stroke="#efe9dc" stroke-width="4"/>
+            <text x="228" y="70" font-size="9.5" fill="#3d6b2f" font-weight="700">KUZEY PARKI</text>
+            <!-- iç avlu -->
+            <rect x="294.35" y="167.55" width="51.3" height="134.9" fill="#e6e2d8"/>
+            <rect x="252.55" y="209.35" width="134.9" height="51.3" fill="#e6e2d8"/>
+            <g fill="#a9cf8e">
+              <rect x="308.6" y="172.3" width="6.5" height="38" rx="2"/><rect x="324.9" y="172.3" width="6.5" height="38" rx="2"/>
+              <rect x="308.6" y="259.7" width="6.5" height="38" rx="2"/><rect x="324.9" y="259.7" width="6.5" height="38" rx="2"/>
+              <rect x="257.3" y="223.6" width="38" height="6.5" rx="2"/><rect x="257.3" y="239.9" width="38" height="6.5" rx="2"/>
+              <rect x="344.7" y="223.6" width="38" height="6.5" rx="2"/><rect x="344.7" y="239.9" width="38" height="6.5" rx="2"/>
+            </g>
+            <circle cx="320" cy="235" r="18" fill="#efe9dc"/>
+            <circle cx="320" cy="235" r="6.8" fill="#8fbcd1"/>
+            <circle cx="307.7" cy="226.5" r="11" fill="#fff" stroke="#c9c3b6" opacity=".9"/>
+            <circle cx="332.4" cy="243.6" r="10" fill="#fff" stroke="#c9c3b6" opacity=".9"/>
+            <!-- bloklar -->
+            <g fill="#0c2550">
+              <rect x="229.75" y="144.75" width="64.6" height="64.6" rx="6"/><rect x="345.65" y="144.75" width="64.6" height="64.6" rx="6"/>
+              <rect x="345.65" y="260.65" width="64.6" height="64.6" rx="6"/><rect x="229.75" y="260.65" width="64.6" height="64.6" rx="6"/>
+            </g>
+            <!-- ticari kanatlar (tek kat, ortası avlu girişi) -->
+            <g fill="#d9a25f">
+              <rect x="294.35" y="144.75" width="19" height="22.8"/><rect x="326.65" y="144.75" width="19" height="22.8"/>
+              <rect x="294.35" y="302.45" width="19" height="22.8"/><rect x="326.65" y="302.45" width="19" height="22.8"/>
+              <rect x="229.75" y="209.35" width="22.8" height="19"/><rect x="229.75" y="241.65" width="22.8" height="19"/>
+              <rect x="387.45" y="209.35" width="22.8" height="19"/><rect x="387.45" y="241.65" width="22.8" height="19"/>
+            </g>
+            <g font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="Montserrat">
+              <text x="262" y="184">A</text><text x="378" y="184">B</text><text x="378" y="300">C</text><text x="262" y="300">D</text>
+            </g>
+            <rect x="410.3" y="72.5" width="30.4" height="13.3" fill="#3b4148"/>
+            <text x="404" y="66" text-anchor="end" font-size="9" font-weight="700" fill="#3b4148">OTOPARK GİRİŞİ →</text>
+            <g fill="#5f8f4e">
+              <circle cx="212" cy="382" r="5"/><circle cx="252" cy="392" r="5"/><circle cx="292" cy="402" r="5"/><circle cx="332" cy="412" r="5"/><circle cx="372" cy="422" r="5"/><circle cx="408" cy="430" r="5"/>
+              <circle cx="240" cy="64" r="5"/><circle cx="268" cy="118" r="5"/><circle cx="372" cy="118" r="5"/><circle cx="420" cy="100" r="5"/><circle cx="230" cy="110" r="5"/>
+              <circle cx="240" cy="353" r="5"/><circle cx="304" cy="357" r="5"/><circle cx="366" cy="357" r="5"/><circle cx="400" cy="368" r="5"/>
+            </g>
+            <circle cx="278.2" cy="385.1" r="5" fill="#0c2550"/><text x="278" y="375" text-anchor="middle" font-size="8.5" fill="#0c2550" font-weight="700">NEST TOTEM</text>
+            <text x="336" y="380" text-anchor="middle" font-size="10" font-weight="800" fill="#3b4148" letter-spacing="1">GİRİŞ MEYDANI</text>
+            <text x="320" y="285" text-anchor="middle" font-size="9" font-weight="800" fill="#6b5f45" letter-spacing="1">İÇ AVLU</text>
+            <g fill="#1667a8" font-size="8.5" font-weight="700" text-anchor="middle"><text x="320" y="140">▼ avlu girişi</text><text x="320" y="336">▲ avlu girişi</text><text x="214" y="238" text-anchor="end">avlu girişi ▶</text><text x="414" y="238" text-anchor="start">◀</text></g>
+            <g transform="translate(600,40)"><path d="M0,-14 L7,8 L0,3 L-7,8Z" fill="#0c2550"/><text y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#0c2550">K</text></g>
+            <g transform="translate(510,470)" font-size="9.5" fill="#66707c"><line x1="0" y1="0" x2="95" y2="0" stroke="#0c2550" stroke-width="3"/><text x="0" y="13">0</text><text x="95" y="13" text-anchor="end">50 m</text></g>
+          </svg>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Vaziyet Planı</span>
+          <h2 class="title">Avluyu saran dört blok</h2>
+          <p class="lead">Dört kare blok, tek katlı ticari kanatlarla birbirine bağlanarak ortada peyzajlı bir iç avlu oluşturur. Avluya her yönden bir geçitle girilir.</p>
+          <ul class="checks">
+            <li><span><b>Ana cephe:</b> 2082. Cadde. Giriş meydanı ve NEST totemi bu cephede.</span></li>
+            <li><span><b>Otopark girişi:</b> 2081. Cadde (kuzeydoğu). Araçlar avluya hiç girmez.</span></li>
+            <li><span><b>İç avlu:</b> Süs havuzu, beyaz membran gölgelikler, çiçekli ağaçlar ve kafe terasları.</span></li>
+            <li><span><b>Kuzey parkı:</b> Yürüyüş parkuru ve ağaçlık alan.</span></li>
+          </ul>
+          <div class="legend">
+            <span><i style="background:#0c2550"></i>Blok (Z+7)</span><span><i style="background:#d9a25f"></i>Ticari kanat (tek kat)</span><span><i style="background:#e6e2d8"></i>İç avlu</span><span><i style="background:#b9d8a2"></i>Yeşil alan</span><span><i style="background:#f7f5ef;border:2px dashed #c0392b"></i>Parsel sınırı</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAT PLANLARI -->
+  <section class="sec" id="katplanlari">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Kat Planları</span>
+        <h2 class="title">Blok ve kat seçin</h2>
+        <p class="lead">Her blok 34 × 34 m ölçülerinde, köşeleri yuvarlatılmış bir karedir; ofisler balkonlu cepheler boyunca dizilir. Bir birimin üzerine gelerek alanını görün, tıklayarak ayrıntılarını inceleyin.</p>
+      </div>
+      <div class="plan-controls">
+        <div class="row"><label>Blok</label><div class="seg" id="segBlock"></div></div>
+        <div class="row"><label>Kat</label><div class="seg" id="segFloor"></div></div>
+      </div>
+      <div class="plan-shell">
+        <div class="plan-box">
+          <div id="planSvg"></div>
+          <div class="legend" id="planLegend"></div>
+        </div>
+        <aside class="plan-box side-panel" id="planSide"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖRNEK OFİS PLANLARI -->
+  <section class="sec alt" id="ofisler">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">Örnek Ofis Planları</span>
+        <h2 class="title">Her ölçekte iş için bir yerleşim</h2>
+        <p class="lead">Birimler, yan yana birleştirilerek tam kata kadar büyütülebilir.</p>
+      </div>
+      <div class="office-types" id="officeTypes"></div>
+    </div>
+  </section>
+
+  <!-- KESİT -->
+  <section class="sec" id="kesit">
+    <div class="container">
+      <div class="split" style="grid-template-columns:1.4fr 1fr">
+        <div class="map-card reveal">
+          <svg viewBox="0 0 700 400" font-family="Manrope, Arial">
+            <rect width="700" height="400" fill="#fafbfc"/>
+            <!-- arkadaki avlu (silik) -->
+            <g opacity=".45"><circle cx="330" cy="232" r="16" fill="#7aa36a"/><circle cx="392" cy="238" r="14" fill="#7aa36a"/><rect x="329" y="246" width="3" height="14" fill="#6e533b"/><rect x="391" y="250" width="3" height="10" fill="#6e533b"/>
+              <path d="M330,214 q32,-14 64,0 z" fill="#fff" stroke="#c9c3b6"/><rect x="360" y="214" width="3" height="46" fill="#ddd"/></g>
+            <line x1="20" y1="300" x2="680" y2="300" stroke="#9aa3ad" stroke-width="2"/>
+            <rect x="60" y="302" width="600" height="64" fill="#e3e7ec"/>
+            <line x1="60" y1="334" x2="660" y2="334" stroke="#c7ced6" stroke-dasharray="5 4"/>
+            <g fill="#9aa3ad"><rect x="120" y="318" width="26" height="10" rx="3"/><rect x="200" y="318" width="26" height="10" rx="3"/><rect x="290" y="318" width="26" height="10" rx="3"/><rect x="430" y="318" width="26" height="10" rx="3"/><rect x="520" y="318" width="26" height="10" rx="3"/>
+              <rect x="150" y="350" width="26" height="10" rx="3"/><rect x="250" y="350" width="26" height="10" rx="3"/><rect x="380" y="350" width="26" height="10" rx="3"/><rect x="480" y="350" width="26" height="10" rx="3"/><rect x="580" y="350" width="26" height="10" rx="3"/></g>
+            <text x="360" y="327" text-anchor="middle" font-size="10.5" fill="#66707c" font-weight="700">-1 BODRUM · OTOPARK</text>
+            <text x="360" y="359" text-anchor="middle" font-size="10.5" fill="#66707c" font-weight="700">-2 BODRUM · OTOPARK · TEKNİK</text>
+            <!-- orta ticari kanat (geçitli) -->
+            <rect x="290" y="261" width="56" height="39" fill="#f2d3a1"/><rect x="374" y="261" width="59" height="39" fill="#f2d3a1"/>
+            <rect x="288" y="257" width="147" height="5" fill="#fff" stroke="#c8cfd6"/><rect x="292" y="252" width="139" height="5" fill="#9cc287"/>
+            <text x="360" y="285" text-anchor="middle" font-size="9" fill="#6b4a22" font-weight="700">geçit</text>
+            <!-- bloklar -->
+            <g id="blk">
+              <rect x="110" y="261" width="180" height="39" fill="#f2d3a1"/>
+              <rect x="110" y="234" width="180" height="27" fill="#d3e3f0"/><rect x="110" y="207" width="180" height="27" fill="#d3e3f0"/><rect x="110" y="180" width="180" height="27" fill="#d3e3f0"/>
+              <rect x="110" y="153" width="180" height="27" fill="#d3e3f0"/><rect x="110" y="126" width="180" height="27" fill="#d3e3f0"/><rect x="110" y="99" width="180" height="27" fill="#d3e3f0"/>
+              <rect x="110" y="68" width="64" height="31" fill="#e9e4f3"/>
+              <g fill="#fff" stroke="#c8cfd6"><rect x="102" y="258" width="196" height="4"/><rect x="102" y="231" width="196" height="4"/><rect x="102" y="204" width="196" height="4"/><rect x="102" y="177" width="196" height="4"/><rect x="102" y="150" width="196" height="4"/><rect x="102" y="123" width="196" height="4"/><rect x="102" y="96" width="196" height="4"/><rect x="106" y="65" width="70" height="4"/></g>
+              <rect x="174" y="91" width="116" height="5" fill="#9cc287"/>
+              <g stroke="#6b7684" stroke-width="2"><line x1="190" y1="96" x2="190" y2="74"/><line x1="250" y1="96" x2="250" y2="74"/><line x1="186" y1="74" x2="254" y2="74"/></g>
+              <circle cx="275" cy="84" r="8" fill="#6f9a55"/>
+              <g fill="#2e3f5c"><rect x="120" y="60" width="16" height="4"/><rect x="140" y="60" width="16" height="4"/></g>
+            </g>
+            <use href="#blk" transform="translate(720,0) scale(-1,1)"/>
+            <g font-size="10.5" fill="#0c2550" font-weight="600" text-anchor="middle">
+              <text x="200" y="285">ZEMİN · MAĞAZA · KAFE · RESTORAN</text>
+              <text x="200" y="252">1. KAT · OFİS</text><text x="200" y="225">2. KAT · OFİS</text><text x="200" y="198">3. KAT · OFİS</text>
+              <text x="200" y="171">4. KAT · OFİS</text><text x="200" y="144">5. KAT · OFİS</text><text x="200" y="117">6. KAT · OFİS</text>
+              <text x="142" y="87" font-size="9">SALON</text><text x="232" y="66" font-size="9.5" fill="#3d6b2f" font-weight="800">7. KAT · ETKİNLİK TERASI</text>
+            </g>
+            <text x="360" y="246" text-anchor="middle" font-size="10.5" fill="#3d6b2f" font-weight="700">İÇ AVLU →</text>
+            <g font-size="10" fill="#66707c"><line x1="650" y1="65" x2="650" y2="300" stroke="#9aa3ad"/><line x1="644" y1="65" x2="656" y2="65" stroke="#9aa3ad"/><line x1="644" y1="300" x2="656" y2="300" stroke="#9aa3ad"/>
+              <text x="642" y="178" text-anchor="end">≈ 33 m</text><text x="642" y="192" text-anchor="end">(Z + 7 kat)</text></g>
+          </svg>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Kesit</span>
+          <h2 class="title">Kat kullanımları</h2>
+          <table class="kv">
+            <tr><td>Bodrum (-1, -2)</td><td>Kapalı otopark, teknik hacimler</td></tr>
+            <tr><td>Zemin kat</td><td>Mağaza, kafe, restoran, ofis lobisi</td></tr>
+            <tr><td>Ticari kanatlar</td><td>Bloklar arası tek katlı mağazalar</td></tr>
+            <tr><td>1.–6. katlar</td><td>Ofis katları (balkonlu)</td></tr>
+            <tr><td>7. kat</td><td>Etkinlik salonu + açık etkinlik terası</td></tr>
+            <tr><td>Çatı</td><td>Güneş panelleri, teknik</td></tr>
+            <tr><td>Kat yüksekliği</td><td>3,75 m (zemin 5,50 m)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/three.bundle.js"></script>
+<script src="assets/js/logo-data.js"></script>
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/plans.js"></script>
+<script>
+  const P = NEST_PLANS;
+  const sum = P.summary();
+
+  // ---------- 3D ----------
+  const binfo = document.getElementById('binfo');
+  const S3 = NEST3D.create(document.getElementById('v3d'), {
+    labels: document.getElementById('labels'), quality: 'high',
+    onBlockClick: b => {
+      binfo.innerHTML = `<button class="close" aria-label="Kapat">×</button>
+        <h4>${b} Blok</h4><p class="note" style="margin:0 0 10px">${P.BLOCK_INFO[b]}</p>
+        <table><tr><td>Kat</td><td>Zemin + 7</td></tr><tr><td>Ofis birimi</td><td>${sum.office}</td></tr>
+        <tr><td>Ticari birim</td><td>${sum.shop + sum.food}</td></tr><tr><td>Kat alanı</td><td>1.156 m²</td></tr><tr><td>Etkinlik terası</td><td>648 m²</td></tr></table>
+        <a class="btn btn-dark" href="#katplanlari" data-b="${b}">Kat planlarını gör →</a>`;
+      binfo.classList.add('show');
+      binfo.querySelector('.close').onclick = () => { binfo.classList.remove('show'); S3.highlightBlock(null); };
+      binfo.querySelector('[data-b]').onclick = () => selectBlock(b);
+    },
+  });
+  const vbar = document.getElementById('vbar');
+  Object.entries(NEST3D.VIEWS).reverse().forEach(([k, v]) => {
+    const b = document.createElement('button'); b.textContent = v.label; b.dataset.v = k;
+    b.onclick = () => { S3.setAutoRotate(false); bRot.classList.remove('on'); S3.setView(k); vbar.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === b)); };
+    vbar.prepend(b);
+  });
+  vbar.querySelector('[data-v="aerial"]').classList.add('on');
+  const bNight = document.getElementById('bNight'), bRot = document.getElementById('bRot');
+  bNight.onclick = () => { S3.setNight(!S3.isNight()); bNight.classList.toggle('on', S3.isNight()); bNight.textContent = S3.isNight() ? '☀ Gündüz' : '🌙 Gece'; };
+  bRot.onclick = () => { const on = !bRot.classList.contains('on'); bRot.classList.toggle('on', on); S3.setAutoRotate(on); };
+  document.getElementById('bShot').onclick = () => { const a = document.createElement('a'); a.download = 'nest-3d.jpg'; a.href = S3.capture(1920, 1080); a.click(); };
+
+  // ---------- Kat planları ----------
+  let curBlock = 'A', curFloor = '1', selUnit = null;
+  const segB = document.getElementById('segBlock'), segF = document.getElementById('segFloor');
+  segB.innerHTML = ['A', 'B', 'C', 'D'].map(b => `<button data-b="${b}">${b} Blok</button>`).join('');
+  segF.innerHTML = P.FLOORS.map(f => `<button data-f="${f.key}">${f.label}</button>`).join('');
+  segB.onclick = e => { const b = e.target.closest('button'); if (b) selectBlock(b.dataset.b, true); };
+  segF.onclick = e => { const b = e.target.closest('button'); if (b) { curFloor = b.dataset.f; selUnit = null; render(); } };
+  function selectBlock(b, noScroll) { curBlock = b; selUnit = null; render(); if (!noScroll) document.getElementById('katplanlari').scrollIntoView({ behavior: 'smooth' }); }
+
+  const tip = document.createElement('div'); tip.className = 'tooltip'; document.body.appendChild(tip);
+  const kindName = k => P.TYPE_LABEL[k];
+
+  function render() {
+    segB.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.b === curBlock));
+    segF.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.f === curFloor));
+    const { svg, def, fl } = P.drawPlan(curBlock, curFloor);
+    document.getElementById('planSvg').innerHTML = svg;
+    const kinds = [...new Set(def.units.map(u => u.kind))];
+    document.getElementById('planLegend').innerHTML = kinds.map(k => `<span><i style="background:${P.COLORS[k]}"></i>${kindName(k)}</span>`).join('')
+      + (def.extra.some(e => e.hatch) ? `<span><i style="background:${P.COLORS.terr}"></i>Teras / bahçe</span>` : '')
+      + `<span><i style="background:${P.COLORS.core}"></i>Çekirdek (asansör, merdiven, WC)</span>`;
+    const total = def.units.reduce((a, u) => a + u.area, 0);
+    const units = def.units;
+    const side = document.getElementById('planSide');
+    const info = () => {
+      const u = units.find(x => x.id === selUnit);
+      side.innerHTML = `<h4>${curBlock} Blok · ${fl.name}</h4>
+        ${units.length ? `<div class="big">${units.length}</div><p class="note" style="margin:0 0 14px">birim · toplam ${total.toLocaleString('tr-TR')} m² net</p>` : ''}
+        ${u ? `<div style="border-top:1px solid var(--line);padding-top:16px"><div class="unit-name">${u.id}</div>
+          <table class="kv"><tr><td>Tür</td><td>${kindName(u.kind)}</td></tr><tr><td>Alan</td><td>${u.area.toLocaleString('tr-TR')} m²</td></tr>
+          <tr><td>Cephe</td><td>${u.face}</td></tr>${u.terrace ? `<tr><td>Teras</td><td>${u.terrace.toLocaleString('tr-TR')} m²</td></tr>` : ''}
+          <tr><td>Ölçü</td><td>${(u.x1 - u.x0).toLocaleString('tr-TR')} × ${(u.z1 - u.z0).toLocaleString('tr-TR')} m</td></tr></table></div>`
+        : units.length ? `<p class="note">Ayrıntı için plandan bir birim seçin.</p>` : ''}
+        ${def.info ? `<p style="margin-top:8px">${def.info}</p>` : ''}
+        <p class="note" style="margin-top:16px">${P.BLOCK_INFO[curBlock]}</p>`;
+    };
+    info();
+    document.querySelectorAll('#planSvg .unit').forEach(g => {
+      const u = units.find(x => x.id === g.dataset.id);
+      if (u.id === selUnit) g.classList.add('sel');
+      g.addEventListener('mousemove', e => { tip.innerHTML = `<b>${u.id}</b> · ${u.area.toLocaleString('tr-TR')} m² · ${kindName(u.kind)}`; tip.style.opacity = 1; tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; });
+      g.addEventListener('mouseleave', () => tip.style.opacity = 0);
+      g.addEventListener('click', () => { selUnit = u.id; document.querySelectorAll('#planSvg .unit').forEach(x => x.classList.toggle('sel', x === g)); info(); });
+    });
+  }
+  render();
+
+  // ---------- Örnek ofisler ----------
+  document.getElementById('officeTypes').innerHTML = P.OFFICE_TYPES.map(P.officeCard).join('');
+
+  // alt menü aktif bölüm
+  const links = [...document.querySelectorAll('.subnav a')];
+  window.addEventListener('scroll', () => {
+    let cur = links[0];
+    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < 200) cur = a; });
+    links.forEach(a => a.classList.toggle('active', a === cur));
+  }, { passive: true });
+</script>
+</body>
+</html>
